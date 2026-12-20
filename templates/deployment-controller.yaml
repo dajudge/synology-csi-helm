@@ -74,7 +74,7 @@ spec:
             capabilities:
               add: ["SYS_ADMIN"]
             allowPrivilegeEscalation: true
-          image: synology/synology-csi:v1.1.1
+          image: synology/synology-csi:{{ .Chart.AppVersion }}
           args:
             - --nodeid=NotUsed
             - --endpoint=$(CSI_ENDPOINT)
