@@ -1,0 +1,28 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended"
+  ],
+  "enabledManagers": [
+    "custom.regex"
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": [
+        "/^Chart\\.yaml$/"
+      ],
+      "matchStrings": [
+        "(?:^|\\n)appVersion: \"(?<currentValue>v[0-9]+\\.[0-9]+\\.[0-9]+)\""
+      ],
+      "datasourceTemplate": "docker",
+      "depNameTemplate": "synology/synology-csi"
+    }
+  ],
+  "labels": [
+    "dependencies",
+    "renovate"
+  ],
+  "automerge": false,
+  "pinDigests": false
+}
